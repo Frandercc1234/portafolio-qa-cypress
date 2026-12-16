@@ -4,7 +4,7 @@
 
 Proyecto de QA con **Cypress + TypeScript** que prueba mi portafolio en producción: <https://frandercenteno.vercel.app>.
 
-> **English summary:** Automated QA suite (Cypress, TypeScript, ESLint) that tests my live portfolio at the URL above: E2E tests on mobile (375×812) and desktop (1440×900), API tests with `cy.request` (sitemap, robots, OG images, CV PDFs, security headers, language redirect). It runs on every push and daily on a schedule (production smoke test) via GitHub Actions, uploading screenshots and videos on failure. Test plan: [`docs/plan-de-pruebas.md`](docs/plan-de-pruebas.md). Earlier runs found two horizontal-overflow bugs (issues [#1](https://github.com/Frandercc1234/portafolio-qa-cypress/issues/1) and [#2](https://github.com/Frandercc1234/portafolio-qa-cypress/issues/2)), fixed since. The 2026-12-15 run found new ones, so CP-10 currently fails on purpose: see [`docs/hallazgos-2026-12-15.md`](docs/hallazgos-2026-12-15.md).
+> **English summary:** Automated QA suite (Cypress, TypeScript, ESLint) that tests my live portfolio at the URL above: E2E tests on mobile (375×812) and desktop (1440×900), API tests with `cy.request` (sitemap, robots, OG images, CV PDFs, security headers, language redirect). It runs on every push and daily on a schedule (production smoke test) via GitHub Actions, uploading screenshots and videos on failure. Test plan: [`docs/plan-de-pruebas.md`](docs/plan-de-pruebas.md). Earlier runs found two horizontal-overflow bugs (issues [#1](https://github.com/Frandercc1234/portafolio-qa-cypress/issues/1) and [#2](https://github.com/Frandercc1234/portafolio-qa-cypress/issues/2)), fixed since. The 2026-12-15 run found three more, fixed in [Frandercc1234/portafolio#20](https://github.com/Frandercc1234/portafolio/pull/20): see [`docs/hallazgos-2026-12-15.md`](docs/hallazgos-2026-12-15.md).
 
 ## Qué se prueba
 
@@ -50,7 +50,7 @@ npm run lint && npm run typecheck
 | CP-07 | Slug inexistente devuelve 404 | E2E | Pasa |
 | CP-08 | Menú móvil y menú de escritorio | Accesibilidad | Pasa |
 | CP-09 | Formulario vacío muestra errores por campo | Accesibilidad | Pasa |
-| CP-10 | Sin scroll horizontal (320 a 1440 px) | Regresión | Falla (hallazgos 1 y 2) |
+| CP-10 | Sin scroll horizontal (320 a 1440 px) | Regresión | Pasa (tras corregir los hallazgos 1 y 2) |
 | CP-11 | `sitemap.xml`: 200 y 18 URLs | API | Pasa |
 | CP-12 | `robots.txt` apunta al sitemap | API | Pasa |
 | CP-13 | OG del inicio es `image/png` | API | Pasa |
@@ -71,15 +71,15 @@ npm run lint && npm run typecheck
 | CP-28 | `comprobante-cr`: bloque de límites visible | E2E | Pasa |
 | CP-29 | `comprobante-cr`: aviso del demo sin "30 s" | E2E | Pasa |
 
-**Última corrida (2026-12-15, con `--config retries=0`): 125 pruebas, 109 pasan y 16 fallan.**
+**Última corrida (2026-12-15, en CI, tras las correcciones del sitio): 125 pruebas, todas pasan.**
 
 | Corrida | Pruebas | Pasan | Fallan |
 |---|---|---|---|
 | API | 8 | 8 | 0 |
-| E2E móvil (375×812) | 57 | 49 | 8 |
-| E2E escritorio (1440×900) | 60 | 52 | 8 |
+| E2E móvil (375×812) | 57 | 57 | 0 |
+| E2E escritorio (1440×900) | 60 | 60 | 0 |
 
-Los 16 fallos son las mismas 8 pruebas de CP-10 contadas en las dos corridas: CP-10 fija su propio ancho. Cada una recorre todas las páginas de su grupo (inicios o casos) a un ancho, y el mensaje de error nombra las que se desbordan. Vienen de dos defectos reales del sitio (hallazgos 1 y 2): la CI queda en rojo hasta que se corrijan. Detalle y pasos en [`docs/hallazgos-2026-12-15.md`](docs/hallazgos-2026-12-15.md).
+En la primera corrida de ese día fallaban 16 (las 8 pruebas de CP-10, en móvil y en escritorio) por dos desbordes reales del sitio. Se corrigieron, junto con un tercer defecto del botón de CV que ninguna prueba cubre, en [Frandercc1234/portafolio#20](https://github.com/Frandercc1234/portafolio/pull/20). Detalle en [`docs/hallazgos-2026-12-15.md`](docs/hallazgos-2026-12-15.md).
 
 ### Bugs anteriores, ya corregidos
 

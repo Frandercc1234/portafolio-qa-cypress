@@ -1,5 +1,7 @@
 # Hallazgos en el sitio, 2026-12-15
 
+**Estado: los tres corregidos** en [Frandercc1234/portafolio#20](https://github.com/Frandercc1234/portafolio/pull/20). Lo que sigue es lo que se midió antes de la corrección.
+
 Para el repo del portafolio (`Frandercc1234/portafolio`). Medido en producción con Cypress 16.3.0 (Electron), con la barra de scroll clásica de 15 px salvo que se indique otra cosa. Este repo no modifica el sitio.
 
 ## 1. El inicio se desplaza 8 px en horizontal

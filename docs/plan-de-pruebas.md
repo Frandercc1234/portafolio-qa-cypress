@@ -45,7 +45,7 @@ Las pruebas E2E corren en los dos viewports; las de API corren una sola vez porq
 - **Scroll horizontal:** se compara `scrollWidth` con `clientWidth`. Antes se comparaba con `window.innerWidth`, y eso escondía hasta 15 px de desborde cuando hay barra de scroll clásica.
 - **Viewport:** se define en la raíz de `cypress.config.ts`. Dentro del bloque `e2e` pisaba a `--config`, y hasta el 2026-12-15 la corrida "móvil" se ejecutaba a 1440×900.
 - **Intro:** se marca como vista antes de cada visita (`sessionStorage`), salvo en CP-25, para no depender de su duración.
-- **Bugs conocidos:** un defecto real del sitio deja su prueba en rojo y queda descrito en `docs/hallazgos-<fecha>.md`. Hoy: CP-10.
+- **Bugs conocidos:** un defecto real del sitio deja su prueba en rojo y queda descrito en `docs/hallazgos-<fecha>.md`. Hoy no hay ninguno abierto.
 - **Producción como entorno:** los datos son estables pero el contenido puede cambiar; las aserciones usan rol y estructura; los textos exactos (títulos, menú, cifras) están en `cypress/support/constants.ts` y en `comprobante.cy.ts`, leídos de producción.
 
 ## 4. Criterios de entrada y salida
@@ -73,7 +73,7 @@ Las pruebas E2E corren en los dos viewports; las de API corren una sola vez porq
 | CP-07 | Slug inexistente | 1. Pedir `/en/projects/no-existe`. | Respuesta 404 y se muestra la página de error. | E2E |
 | CP-08 | Menú móvil | 1. En 375 px abrir el menú. 2. Seguir un enlace de ancla. 3. Reabrir y pulsar Escape. (En escritorio, en `/en` y `/es`: el botón de menú no se ve y se ven en línea las 5 entradas, el selector de idioma y el CV.) | El menú abre (`aria-expanded=true`), lleva a la sección y cierra con Escape. | Accesibilidad |
 | CP-09 | Formulario vacío | 1. Ir a `#contact`. 2. Enviar sin completar. | El servidor rechaza el envío (`VALIDATION`) y cada campo muestra su error visible, con `aria-invalid="true"` y `aria-describedby` apuntando al mensaje. Turnstile no interviene. | Accesibilidad |
-| CP-10 | Sin scroll horizontal | 1. Para 320, 360, 375, 768, 1024 y 1440 px, visitar los 2 inicios y los 16 casos. 2. Comparar `scrollWidth` con `clientWidth`. | Sin diferencia. Una prueba por ancho y por grupo (inicios, casos); el error nombra cada página desbordada. **Hoy falla:** ver `docs/hallazgos-2026-12-15.md`. Antes falló por los issues #1 y #2, ya corregidos. | Regresión |
+| CP-10 | Sin scroll horizontal | 1. Para 320, 360, 375, 768, 1024 y 1440 px, visitar los 2 inicios y los 16 casos. 2. Comparar `scrollWidth` con `clientWidth`. | Sin diferencia. Una prueba por ancho y por grupo (inicios, casos); el error nombra cada página desbordada. Antes falló por los issues #1 y #2 y por los hallazgos de `docs/hallazgos-2026-12-15.md`, ya corregidos. | Regresión |
 | CP-11 | Sitemap | 1. `GET /sitemap.xml`. | 200 y exactamente 18 `<loc>` (2 inicios + 8 casos × 2 idiomas). | API |
 | CP-12 | Robots | 1. `GET /robots.txt`. | 200 y contiene `Sitemap: https://frandercenteno.vercel.app/sitemap.xml`. | API |
 | CP-13 | OG del inicio | 1. `GET /en/opengraph-image`. | 200 y `content-type: image/png`. | API |
