@@ -11,7 +11,13 @@ export const FEATURED_SLUGS = [
 ] as const;
 
 /** Casos de "Other projects" / "Otros proyectos", en el orden del inicio. */
-export const OTHER_SLUGS = ['pipeline-bccr', 'turismo-cr', 'qa-cypress'] as const;
+export const OTHER_SLUGS = ['pipeline-bccr', 'turismo-cr'] as const;
+
+/** Última fila de "Other projects": la suite de QA no tiene caso, lleva a QA Lab. */
+export const QA_ROW_TITLE: Record<Locale, string> = {
+  en: 'QA suite for this portfolio',
+  es: 'Suite de QA para este portafolio',
+};
 
 /** Todos los casos, en el orden que recorre "Next project". */
 export const SLUGS = [...FEATURED_SLUGS, ...OTHER_SLUGS] as const;
@@ -27,7 +33,6 @@ export const CASE_TITLES: Record<Locale, Record<Slug, string>> = {
     'asada-gamalotal': 'ASADA inventory system',
     'pipeline-bccr': 'Costa Rica economic indicators pipeline',
     'turismo-cr': 'Tourism arrivals dashboard',
-    'qa-cypress': 'QA suite for this portfolio',
   },
   es: {
     'comprobante-cr': 'comprobante-cr: validador de comprobantes electrónicos',
@@ -37,7 +42,6 @@ export const CASE_TITLES: Record<Locale, Record<Slug, string>> = {
     'asada-gamalotal': 'Sistema de inventario de la ASADA',
     'pipeline-bccr': 'Pipeline de indicadores del BCCR',
     'turismo-cr': 'Dashboard de llegadas de turistas',
-    'qa-cypress': 'Suite de QA para este portafolio',
   },
 };
 

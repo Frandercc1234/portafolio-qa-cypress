@@ -19,7 +19,7 @@ describe('Casos', () => {
       });
     });
 
-    it(`CP-26 /${locale}: "${NEXT_LABEL[locale]}" recorre los 8 casos y vuelve al primero`, () => {
+    it(`CP-26 /${locale}: "${NEXT_LABEL[locale]}" recorre los 7 casos y vuelve al primero`, () => {
       cy.visit(`/${locale}/projects/${SLUGS[0]}`);
       [...SLUGS.slice(1), SLUGS[0]].forEach((slug) => {
         cy.get(`nav[aria-label="${NEXT_LABEL[locale]}"] a`).click();

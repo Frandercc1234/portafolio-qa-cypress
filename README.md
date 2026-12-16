@@ -8,7 +8,7 @@ Proyecto de QA con **Cypress + TypeScript** que prueba mi portafolio en producci
 
 ## Qué se prueba
 
-- **E2E** (`cypress/e2e/`), en móvil 375×812 y escritorio 1440×900: secciones del inicio, hero, destacados y "Other projects", stack, intro, los 8 casos en ambos idiomas, "Next project", las cifras y límites de `comprobante-cr`, selector de idioma, 404, menú y scroll-spy, validación del formulario de contacto y ausencia de scroll horizontal.
+- **E2E** (`cypress/e2e/`), en móvil 375×812 y escritorio 1440×900: secciones del inicio, hero, destacados y "Other projects", stack, intro, los 7 casos en ambos idiomas, "Next project", las cifras y límites de `comprobante-cr`, selector de idioma, 404, menú y scroll-spy, validación del formulario de contacto y ausencia de scroll horizontal.
 - **API** (`cypress/e2e/api/`, con `cy.request`): `sitemap.xml`, `robots.txt`, imágenes OG, PDF del CV, encabezados de seguridad y redirección por `Accept-Language`.
 
 Detalles, alcance, criterios de entrada/salida y pasos de cada caso: [`docs/plan-de-pruebas.md`](docs/plan-de-pruebas.md).
@@ -51,7 +51,7 @@ npm run lint && npm run typecheck
 | CP-08 | Menú móvil y menú de escritorio | Accesibilidad | Pasa |
 | CP-09 | Formulario vacío muestra errores por campo | Accesibilidad | Pasa |
 | CP-10 | Sin scroll horizontal (320 a 1440 px) | Regresión | Pasa (tras corregir los hallazgos 1 y 2) |
-| CP-11 | `sitemap.xml`: 200 y 20 URLs | API | Pasa |
+| CP-11 | `sitemap.xml`: 200 y 18 URLs | API | Pasa |
 | CP-12 | `robots.txt` apunta al sitemap | API | Pasa |
 | CP-13 | OG del inicio es `image/png` | API | Pasa |
 | CP-14 | OG de un caso es `image/png` | API | Pasa |
@@ -63,10 +63,10 @@ npm run lint && npm run typecheck
 | CP-20 | Scroll-spy del menú (solo escritorio) | E2E | Pasa |
 | CP-21 | Destacados en orden, `comprobante-cr` primero y en grande | E2E | Pasa |
 | CP-22 | "Other projects" lista los que corresponden | E2E | Pasa |
-| CP-23 | Los 3 casos de "Other projects" navegan a su caso | E2E | Pasa |
+| CP-23 | Los 2 casos de "Other projects" navegan a su caso | E2E | Pasa |
 | CP-24 | Stack: 5 grupos con icono por tecnología | E2E | Pasa |
 | CP-25 | Intro "FC": una vez por sesión | E2E | Pasa |
-| CP-26 | "Next project" recorre los 8 casos | E2E | Pasa |
+| CP-26 | "Next project" recorre los 7 casos | E2E | Pasa |
 | CP-27 | `comprobante-cr`: cifras del caso | E2E | Pasa |
 | CP-28 | `comprobante-cr`: bloque de límites visible | E2E | Pasa |
 | CP-29 | `comprobante-cr`: aviso del demo sin "30 s" | E2E | Pasa |

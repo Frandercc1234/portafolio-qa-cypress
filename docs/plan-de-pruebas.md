@@ -9,7 +9,7 @@
 Se prueba lo que un visitante (o un reclutador) usa del portafolio:
 
 - Inicio en `/en` y `/es`: nombre, botones del hero, CV en cabecera y al final, orden de las secciones, stack e intro.
-- Destacados, "Other projects" y la página de cada uno de los 8 casos en ambos idiomas, con "Next project".
+- Destacados, "Other projects" y la página de cada uno de los 7 casos en ambos idiomas, con "Next project".
 - Contenido comprobable de `comprobante-cr`: cifras, límites y aviso del demo.
 - Selector de idioma (conserva la ruta) y manejo de rutas inexistentes (404).
 - Menú móvil (375 px) y menú de escritorio con scroll-spy.
@@ -73,8 +73,8 @@ Las pruebas E2E corren en los dos viewports; las de API corren una sola vez porq
 | CP-07 | Slug inexistente | 1. Pedir `/en/projects/no-existe`. | Respuesta 404 y se muestra la página de error. | E2E |
 | CP-08 | Menú móvil | 1. En 375 px abrir el menú. 2. Seguir un enlace de ancla. 3. Reabrir y pulsar Escape. (En escritorio, en `/en` y `/es`: el botón de menú no se ve y se ven en línea las 5 entradas, el selector de idioma y el CV.) | El menú abre (`aria-expanded=true`), lleva a la sección y cierra con Escape. | Accesibilidad |
 | CP-09 | Formulario vacío | 1. Ir a `#contact`. 2. Enviar sin completar. | El servidor rechaza el envío (`VALIDATION`) y cada campo muestra su error visible, con `aria-invalid="true"` y `aria-describedby` apuntando al mensaje. Turnstile no interviene. | Accesibilidad |
-| CP-10 | Sin scroll horizontal | 1. Para 320, 360, 375, 768, 1024 y 1440 px, visitar los 2 inicios y los 16 casos. 2. Comparar `scrollWidth` con `clientWidth`. | Sin diferencia. Una prueba por ancho y por grupo (inicios, casos); el error nombra cada página desbordada. Antes falló por los issues #1 y #2 y por los hallazgos de `docs/hallazgos-2026-12-15.md`, ya corregidos. | Regresión |
-| CP-11 | Sitemap | 1. `GET /sitemap.xml`. | 200 y exactamente 20 `<loc>` (2 inicios + 2 de `/qa` + 8 casos × 2 idiomas). | API |
+| CP-10 | Sin scroll horizontal | 1. Para 320, 360, 375, 768, 1024 y 1440 px, visitar los 2 inicios y los 14 casos. 2. Comparar `scrollWidth` con `clientWidth`. | Sin diferencia. Una prueba por ancho y por grupo (inicios, casos); el error nombra cada página desbordada. Antes falló por los issues #1 y #2 y por los hallazgos de `docs/hallazgos-2026-12-15.md`, ya corregidos. | Regresión |
+| CP-11 | Sitemap | 1. `GET /sitemap.xml`. | 200 y exactamente 18 `<loc>` (2 inicios + 2 de `/qa` + 7 casos × 2 idiomas). | API |
 | CP-12 | Robots | 1. `GET /robots.txt`. | 200 y contiene `Sitemap: https://frandercenteno.vercel.app/sitemap.xml`. | API |
 | CP-13 | OG del inicio | 1. `GET /en/opengraph-image`. | 200 y `content-type: image/png`. | API |
 | CP-14 | OG de un caso | 1. `GET /en/projects/purareserva/opengraph-image`. | 200 y `content-type: image/png`. | API |
@@ -85,7 +85,7 @@ Las pruebas E2E corren en los dos viewports; las de API corren una sola vez porq
 | CP-19 | Orden de las secciones | Leer las secciones del inicio. | About, Selected work, Other projects, Stack, Experience, Contact. | E2E |
 | CP-20 | Scroll-spy (escritorio) | Llevar cada sección al centro de la pantalla. | Solo su enlace del menú queda marcado (`aria-current`). | E2E |
 | CP-21 | Destacados | Leer los destacados. | 5 en el orden del sitio; `comprobante-cr` primero y, en escritorio, más ancho. | E2E |
-| CP-22 | Other projects | Leer la lista. | `pipeline-bccr`, `turismo-cr` y `qa-cypress`. | E2E |
+| CP-22 | Other projects | Leer la lista. | `pipeline-bccr`, `turismo-cr` y la suite de QA, cuyo enlace va a `/qa`. | E2E |
 | CP-23 | Casos de Other projects | En `/en` y `/es`, hacer clic en el enlace al caso de cada uno. | Navega a su caso. | E2E |
 | CP-24 | Stack | Leer la sección. | 5 grupos y cada tecnología con icono. | E2E |
 | CP-25 | Intro | Primera visita y recarga. | La intro corre una vez, termina sola y no se repite en la sesión. | E2E |
