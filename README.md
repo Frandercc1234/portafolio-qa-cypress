@@ -51,7 +51,7 @@ npm run lint && npm run typecheck
 | CP-08 | Menú móvil y menú de escritorio | Accesibilidad | Pasa |
 | CP-09 | Formulario vacío muestra errores por campo | Accesibilidad | Pasa |
 | CP-10 | Sin scroll horizontal (320 a 1440 px) | Regresión | Pasa (tras corregir los hallazgos 1 y 2) |
-| CP-11 | `sitemap.xml`: 200 y 18 URLs | API | Pasa |
+| CP-11 | `sitemap.xml`: 200 y 20 URLs | API | Pasa |
 | CP-12 | `robots.txt` apunta al sitemap | API | Pasa |
 | CP-13 | OG del inicio es `image/png` | API | Pasa |
 | CP-14 | OG de un caso es `image/png` | API | Pasa |
@@ -71,7 +71,7 @@ npm run lint && npm run typecheck
 | CP-28 | `comprobante-cr`: bloque de límites visible | E2E | Pasa |
 | CP-29 | `comprobante-cr`: aviso del demo sin "30 s" | E2E | Pasa |
 
-**Última corrida (2026-12-15, en CI, tras las correcciones del sitio): 125 pruebas, todas pasan.**
+**Última corrida (2026-12-16, en CI): 125 pruebas, todas pasan.**
 
 | Corrida | Pruebas | Pasan | Fallan |
 |---|---|---|---|
@@ -79,7 +79,7 @@ npm run lint && npm run typecheck
 | E2E móvil (375×812) | 57 | 57 | 0 |
 | E2E escritorio (1440×900) | 60 | 60 | 0 |
 
-En la primera corrida de ese día fallaban 16 (las 8 pruebas de CP-10, en móvil y en escritorio) por dos desbordes reales del sitio. Se corrigieron, junto con un tercer defecto del botón de CV que ninguna prueba cubre, en [Frandercc1234/portafolio#20](https://github.com/Frandercc1234/portafolio/pull/20). Detalle en [`docs/hallazgos-2026-12-15.md`](docs/hallazgos-2026-12-15.md).
+En la primera corrida del 2026-12-15 fallaban 16 (las 8 pruebas de CP-10, en móvil y en escritorio) por dos desbordes reales del sitio. Se corrigieron, junto con un tercer defecto del botón de CV que ninguna prueba cubre, en [Frandercc1234/portafolio#20](https://github.com/Frandercc1234/portafolio/pull/20). Detalle en [`docs/hallazgos-2026-12-15.md`](docs/hallazgos-2026-12-15.md).
 
 ### Bugs anteriores, ya corregidos
 
