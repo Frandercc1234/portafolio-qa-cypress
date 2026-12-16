@@ -4,11 +4,11 @@
 
 Proyecto de QA con **Cypress + TypeScript** que prueba mi portafolio en producción: <https://frandercenteno.vercel.app>.
 
-> **English summary:** Automated QA suite (Cypress, TypeScript, ESLint) that tests my live portfolio at the URL above: E2E tests on mobile (375×812) and desktop (1440×900), API tests with `cy.request` (sitemap, robots, OG images, CV PDFs, security headers, language redirect). It runs on every push and daily on a schedule (production smoke test) via GitHub Actions, uploading screenshots and videos on failure. Test plan: [`docs/plan-de-pruebas.md`](docs/plan-de-pruebas.md). The suite found two real site bugs (horizontal overflow, issues [#1](https://github.com/Frandercc1234/portafolio-qa-cypress/issues/1) and [#2](https://github.com/Frandercc1234/portafolio-qa-cypress/issues/2)); both were fixed in the site and the tests now pass.
+> **English summary:** Automated QA suite (Cypress, TypeScript, ESLint) that tests my live portfolio at the URL above: E2E tests on mobile (375×812) and desktop (1440×900), API tests with `cy.request` (sitemap, robots, OG images, CV PDFs, security headers, language redirect). It runs on every push and daily on a schedule (production smoke test) via GitHub Actions, uploading screenshots and videos on failure. Test plan: [`docs/plan-de-pruebas.md`](docs/plan-de-pruebas.md). Earlier runs found two horizontal-overflow bugs (issues [#1](https://github.com/Frandercc1234/portafolio-qa-cypress/issues/1) and [#2](https://github.com/Frandercc1234/portafolio-qa-cypress/issues/2)), fixed since. The 2026-12-15 run found new ones, so CP-10 currently fails on purpose: see [`docs/hallazgos-2026-12-15.md`](docs/hallazgos-2026-12-15.md).
 
 ## Qué se prueba
 
-- **E2E** (`cypress/e2e/`), en móvil 375×812 y escritorio 1440×900: inicio en `/en` y `/es`, tarjetas de casos, los 7 casos en ambos idiomas (5 destacados y 2 de "Más proyectos" / "More projects"), selector de idioma, 404, menú móvil, validación del formulario de contacto y ausencia de scroll horizontal.
+- **E2E** (`cypress/e2e/`), en móvil 375×812 y escritorio 1440×900: secciones del inicio, hero, destacados y "Other projects", stack, intro, los 8 casos en ambos idiomas, "Next project", las cifras y límites de `comprobante-cr`, selector de idioma, 404, menú y scroll-spy, validación del formulario de contacto y ausencia de scroll horizontal.
 - **API** (`cypress/e2e/api/`, con `cy.request`): `sitemap.xml`, `robots.txt`, imágenes OG, PDF del CV, encabezados de seguridad y redirección por `Accept-Language`.
 
 Detalles, alcance, criterios de entrada/salida y pasos de cada caso: [`docs/plan-de-pruebas.md`](docs/plan-de-pruebas.md).
@@ -41,29 +41,49 @@ npm run lint && npm run typecheck
 
 | ID | Caso | Tipo | Estado |
 |---|---|---|---|
-| CP-01 | Inicio `/en`: nombre y CV en inglés | E2E | ✅ Pasa |
-| CP-02 | Inicio `/es`: nombre y CV en español | E2E | ✅ Pasa |
-| CP-03 | 5 tarjetas destacadas navegan a su caso | E2E | ✅ Pasa |
-| CP-04 | Casos en inglés: un `h1` y sus secciones | E2E | ✅ Pasa |
-| CP-05 | Casos en español: un `h1` y sus secciones | E2E | ✅ Pasa |
-| CP-06 | Selector de idioma conserva la ruta | Regresión | ✅ Pasa |
-| CP-07 | Slug inexistente devuelve 404 | E2E | ✅ Pasa |
-| CP-08 | Menú móvil (abre, anclas, Escape) | Accesibilidad | ✅ Pasa |
-| CP-09 | Formulario vacío muestra errores por campo | Accesibilidad | ✅ Pasa |
-| CP-10 | Sin scroll horizontal (320–1440 px) | Regresión | ✅ Pasa (tras corregir [#1](https://github.com/Frandercc1234/portafolio-qa-cypress/issues/1) y [#2](https://github.com/Frandercc1234/portafolio-qa-cypress/issues/2)) |
-| CP-11 | `sitemap.xml`: 200 y 16 URLs | API | ✅ Pasa |
-| CP-12 | `robots.txt` apunta al sitemap | API | ✅ Pasa |
-| CP-13 | OG del inicio es `image/png` | API | ✅ Pasa |
-| CP-14 | OG de un caso es `image/png` | API | ✅ Pasa |
-| CP-15 | PDF del CV: 200 y `application/pdf` | API | ✅ Pasa |
-| CP-16 | Encabezados de seguridad presentes | API | ✅ Pasa |
-| CP-17 | `Accept-Language: es` redirige a `/es` | API | ✅ Pasa |
+| CP-01 | Inicio `/en`: nombre y CV en cabecera y al final | E2E | Pasa |
+| CP-02 | Inicio `/es`: nombre y CV en cabecera y al final | E2E | Pasa |
+| CP-03 | 5 tarjetas destacadas navegan a su caso | E2E | Pasa |
+| CP-04 | Casos en inglés: `h1` y sus secciones | E2E | Pasa |
+| CP-05 | Casos en español: `h1` y sus secciones | E2E | Pasa |
+| CP-06 | Selector de idioma conserva la ruta | Regresión | Pasa |
+| CP-07 | Slug inexistente devuelve 404 | E2E | Pasa |
+| CP-08 | Menú móvil y menú de escritorio | Accesibilidad | Pasa |
+| CP-09 | Formulario vacío muestra errores por campo | Accesibilidad | Pasa |
+| CP-10 | Sin scroll horizontal (320 a 1440 px) | Regresión | Falla (hallazgos 1 y 2) |
+| CP-11 | `sitemap.xml`: 200 y 18 URLs | API | Pasa |
+| CP-12 | `robots.txt` apunta al sitemap | API | Pasa |
+| CP-13 | OG del inicio es `image/png` | API | Pasa |
+| CP-14 | OG de un caso es `image/png` | API | Pasa |
+| CP-15 | PDF del CV: 200 y `application/pdf` | API | Pasa |
+| CP-16 | Encabezados de seguridad presentes | API | Pasa |
+| CP-17 | `Accept-Language: es` redirige a `/es` | API | Pasa |
+| CP-18 | Hero: WhatsApp, LinkedIn y GitHub | E2E | Pasa |
+| CP-19 | Secciones del inicio en orden | E2E | Pasa |
+| CP-20 | Scroll-spy del menú (solo escritorio) | E2E | Pasa |
+| CP-21 | Destacados en orden, `comprobante-cr` primero y en grande | E2E | Pasa |
+| CP-22 | "Other projects" lista los que corresponden | E2E | Pasa |
+| CP-23 | Los 3 casos de "Other projects" navegan a su caso | E2E | Pasa |
+| CP-24 | Stack: 5 grupos con icono por tecnología | E2E | Pasa |
+| CP-25 | Intro "FC": una vez por sesión | E2E | Pasa |
+| CP-26 | "Next project" recorre los 8 casos | E2E | Pasa |
+| CP-27 | `comprobante-cr`: cifras del caso | E2E | Pasa |
+| CP-28 | `comprobante-cr`: bloque de límites visible | E2E | Pasa |
+| CP-29 | `comprobante-cr`: aviso del demo sin "30 s" | E2E | Pasa |
 
-**Total: 90 pruebas** (8 de API + 41 E2E en móvil + 41 E2E en escritorio), todas pasando.
+**Última corrida (2026-12-15, con `--config retries=0`): 125 pruebas, 109 pasan y 16 fallan.**
 
-### Bugs encontrados y corregidos
+| Corrida | Pruebas | Pasan | Fallan |
+|---|---|---|---|
+| API | 8 | 8 | 0 |
+| E2E móvil (375×812) | 57 | 49 | 8 |
+| E2E escritorio (1440×900) | 60 | 52 | 8 |
 
-Esta suite encontró dos defectos reales del portafolio (desbordamiento horizontal). Ambos se corrigieron en [Frandercc1234/portafolio#5](https://github.com/Frandercc1234/portafolio/pull/5) y las pruebas CP-10 que antes estaban pendientes ahora pasan:
+Los 16 fallos son las mismas 8 pruebas de CP-10 contadas en las dos corridas: CP-10 fija su propio ancho. Cada una recorre todas las páginas de su grupo (inicios o casos) a un ancho, y el mensaje de error nombra las que se desbordan. Vienen de dos defectos reales del sitio (hallazgos 1 y 2): la CI queda en rojo hasta que se corrijan. Detalle y pasos en [`docs/hallazgos-2026-12-15.md`](docs/hallazgos-2026-12-15.md).
+
+### Bugs anteriores, ya corregidos
+
+Ambos se corrigieron en [Frandercc1234/portafolio#5](https://github.com/Frandercc1234/portafolio/pull/5):
 
 - [#1](https://github.com/Frandercc1234/portafolio-qa-cypress/issues/1): el header se desbordaba del viewport a 320 px y a 768 px.
 - [#2](https://github.com/Frandercc1234/portafolio-qa-cypress/issues/2): scroll horizontal en la sección de contacto del inicio a 1024 px.

@@ -1,9 +1,14 @@
+import { LOCALES, SLUGS } from '../../support/constants';
+
 describe('API: sitemap y robots', () => {
-  it('CP-11 /sitemap.xml responde 200 y tiene 16 URLs', () => {
+  it('CP-11 /sitemap.xml responde 200 y lista las 18 URLs', () => {
+    const paths = ['', ...SLUGS.map((slug) => `/projects/${slug}`)];
+    const expected = LOCALES.flatMap((l) => paths.map((p) => `${Cypress.config('baseUrl')}/${l}${p}`));
     cy.request('/sitemap.xml').then((res) => {
       expect(res.status).to.eq(200);
-      const locs = (res.body as string).match(/<loc>[^<]+<\/loc>/g) ?? [];
-      expect(locs).to.have.length(16);
+      const locs = [...(res.body as string).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+      expect(locs).to.have.length(18);
+      expect(locs).to.have.members(expected);
     });
   });
 
