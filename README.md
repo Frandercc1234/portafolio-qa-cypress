@@ -71,7 +71,7 @@ npm run lint && npm run typecheck
 | CP-28 | `comprobante-cr`: bloque de límites visible | E2E | Pasa |
 | CP-29 | `comprobante-cr`: aviso del demo sin "30 s" | E2E | Pasa |
 
-**Última corrida (2026-12-16, en CI): 125 pruebas, todas pasan.**
+**Última corrida (2026-12-16, en CI): 121 pruebas, todas pasan.**
 
 | Corrida | Pruebas | Pasan | Fallan |
 |---|---|---|---|
