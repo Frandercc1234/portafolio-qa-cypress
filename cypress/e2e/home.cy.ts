@@ -8,6 +8,7 @@ import {
   LOCALES,
   OTHER_SLUGS,
   OWNER_NAME,
+  QA_ROW_TITLE,
   SOCIAL_LINKS,
   STACK_GROUPS,
 } from '../support/constants';
@@ -73,18 +74,20 @@ describe('Inicio', () => {
       }
     });
 
-    it(`CP-22 /${locale}: "Other projects" lista los casos que no son destacados`, () => {
+    it(`CP-22 /${locale}: "Other projects" lista los casos que no son destacados y la suite de QA`, () => {
       cy.visit(`/${locale}`);
       cy.get('#other li h3').then(($titles) => {
-        expect($titles.toArray().map((h) => h.textContent)).to.deep.eq(
-          OTHER_SLUGS.map((slug) => CASE_TITLES[locale][slug]),
-        );
+        expect($titles.toArray().map((h) => h.textContent)).to.deep.eq([
+          ...OTHER_SLUGS.map((slug) => CASE_TITLES[locale][slug]),
+          QA_ROW_TITLE[locale],
+        ]);
       });
       cy.get(`#other li a[href^="/${locale}/projects/"]`).then(($links) => {
         expect($links.toArray().map((a) => a.getAttribute('href'))).to.deep.eq(
           OTHER_SLUGS.map((slug) => `/${locale}/projects/${slug}`),
         );
       });
+      cy.get('#other li').last().find('a').first().should('have.attr', 'href', `/${locale}/qa`);
     });
 
     it(`CP-24 /${locale}: el stack muestra los 5 grupos, cada tecnología con su icono`, () => {
@@ -101,7 +104,7 @@ describe('Inicio', () => {
 
   const cards = [
     ['CP-03', 'las 5 tarjetas destacadas', '#projects', FEATURED_SLUGS],
-    ['CP-23', 'los 3 casos de "Other projects"', '#other', OTHER_SLUGS],
+    ['CP-23', 'los 2 casos de "Other projects"', '#other', OTHER_SLUGS],
   ] as const;
 
   cards.forEach(([id, name, section, slugs]) => {
