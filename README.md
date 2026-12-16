@@ -51,7 +51,7 @@ npm run lint && npm run typecheck
 | CP-08 | Menú móvil y menú de escritorio | Accesibilidad | Pasa |
 | CP-09 | Formulario vacío muestra errores por campo | Accesibilidad | Pasa |
 | CP-10 | Sin scroll horizontal (320 a 1440 px) | Regresión | Pasa (tras corregir los hallazgos 1 y 2) |
-| CP-11 | `sitemap.xml`: 200 y 18 URLs | API | Pasa |
+| CP-11 | `sitemap.xml`: 200 y 20 URLs | API | Pasa |
 | CP-12 | `robots.txt` apunta al sitemap | API | Pasa |
 | CP-13 | OG del inicio es `image/png` | API | Pasa |
 | CP-14 | OG de un caso es `image/png` | API | Pasa |
