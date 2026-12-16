@@ -7,14 +7,14 @@ describe('API: encabezados y redirección', () => {
     });
   });
 
-  it('CP-17 "/" con Accept-Language: es redirige a /es', () => {
+  it('CP-17 "/" abre en inglés aunque llegue Accept-Language: es', () => {
     cy.request({
       url: '/',
       headers: { 'Accept-Language': 'es' },
       followRedirect: false,
     }).then((res) => {
       expect(res.status).to.be.oneOf([301, 302, 307, 308]);
-      expect(res.headers.location).to.match(/\/es\/?$/);
+      expect(res.headers.location).to.match(/\/en\/?$/);
     });
   });
 });
