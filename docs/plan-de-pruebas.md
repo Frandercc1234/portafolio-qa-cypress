@@ -15,7 +15,7 @@ Se prueba lo que un visitante (o un reclutador) usa del portafolio:
 - Menú móvil (375 px) y menú de escritorio con scroll-spy.
 - Formulario de contacto: validación de campos vacíos (nunca un envío válido).
 - Ausencia de scroll horizontal en distintos anchos.
-- Contratos HTTP: `sitemap.xml`, `robots.txt`, imágenes Open Graph, PDF del CV, encabezados de seguridad y redirección por `Accept-Language`.
+- Contratos HTTP: `sitemap.xml`, `robots.txt`, imágenes Open Graph, PDF del CV, encabezados de seguridad y redirección de `/` a `/en`.
 
 ## 2. Fuera de alcance
 
@@ -80,7 +80,7 @@ Las pruebas E2E corren en los dos viewports; las de API corren una sola vez porq
 | CP-14 | OG de un caso | 1. `GET /en/projects/purareserva/opengraph-image`. | 200 y `content-type: image/png`. | API |
 | CP-15 | PDF del CV | 1. `GET` de los dos PDF. | 200 y `content-type: application/pdf` en ambos. | API |
 | CP-16 | Encabezados de seguridad | 1. `GET /en`. | Presentes `content-security-policy`, `x-content-type-options: nosniff` y `referrer-policy`. | API |
-| CP-17 | Redirección por idioma | 1. `GET /` con `Accept-Language: es` sin seguir redirecciones. | Redirección (307) con `Location: /es`. | API |
+| CP-17 | Idioma de entrada | 1. `GET /` con `Accept-Language: es` sin seguir redirecciones. | Redirección (307) con `Location: /en`. | API |
 | CP-18 | Botones del hero | En `/en` y `/es`, revisar los enlaces del hero. | Exactamente tres: WhatsApp, LinkedIn y GitHub, con su destino y en pestaña nueva. | E2E |
 | CP-19 | Orden de las secciones | Leer las secciones del inicio. | About, Selected work, Other projects, Stack, Experience, Contact. | E2E |
 | CP-20 | Scroll-spy (escritorio) | Llevar cada sección al centro de la pantalla. | Solo su enlace del menú queda marcado (`aria-current`). | E2E |

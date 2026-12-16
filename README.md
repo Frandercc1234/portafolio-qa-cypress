@@ -9,7 +9,7 @@ Proyecto de QA con **Cypress + TypeScript** que prueba mi portafolio en producci
 ## Qué se prueba
 
 - **E2E** (`cypress/e2e/`), en móvil 375×812 y escritorio 1440×900: secciones del inicio, hero, destacados y "Other projects", stack, intro, los 7 casos en ambos idiomas, "Next project", las cifras y límites de `comprobante-cr`, selector de idioma, 404, menú y scroll-spy, validación del formulario de contacto y ausencia de scroll horizontal.
-- **API** (`cypress/e2e/api/`, con `cy.request`): `sitemap.xml`, `robots.txt`, imágenes OG, PDF del CV, encabezados de seguridad y redirección por `Accept-Language`.
+- **API** (`cypress/e2e/api/`, con `cy.request`): `sitemap.xml`, `robots.txt`, imágenes OG, PDF del CV, encabezados de seguridad y redirección de `/` a `/en`.
 
 Detalles, alcance, criterios de entrada/salida y pasos de cada caso: [`docs/plan-de-pruebas.md`](docs/plan-de-pruebas.md).
 
@@ -57,7 +57,7 @@ npm run lint && npm run typecheck
 | CP-14 | OG de un caso es `image/png` | API | Pasa |
 | CP-15 | PDF del CV: 200 y `application/pdf` | API | Pasa |
 | CP-16 | Encabezados de seguridad presentes | API | Pasa |
-| CP-17 | `Accept-Language: es` redirige a `/es` | API | Pasa |
+| CP-17 | `/` abre en inglés aunque llegue `Accept-Language: es` | API | Pasa |
 | CP-18 | Hero: WhatsApp, LinkedIn y GitHub | E2E | Pasa |
 | CP-19 | Secciones del inicio en orden | E2E | Pasa |
 | CP-20 | Scroll-spy del menú (solo escritorio) | E2E | Pasa |
