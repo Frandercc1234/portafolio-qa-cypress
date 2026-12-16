@@ -36,7 +36,7 @@ Se prueba lo que un visitante (o un reclutador) usa del portafolio:
 | Navegador | Electron/Chrome headless (Cypress) |
 | CI | GitHub Actions, `ubuntu-latest`, Node LTS |
 
-Las pruebas E2E corren en los dos viewports; las de API corren una sola vez porque no dependen del viewport. Total actual: 125 pruebas (8 API + 57 móvil + 60 escritorio).
+Las pruebas E2E corren en los dos viewports; las de API corren una sola vez porque no dependen del viewport. Total actual: 121 pruebas (8 API + 55 móvil + 58 escritorio).
 
 ### Decisiones de entorno
 
