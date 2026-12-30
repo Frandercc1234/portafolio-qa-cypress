@@ -7,12 +7,10 @@ export const FEATURED_SLUGS = [
   'purareserva-mobile',
   'purareserva',
   'payments-service',
-  'nicoya-zmt',
-  'asada-gamalotal',
 ] as const;
 
 /** Casos de "Other projects" / "Otros proyectos", en el orden del inicio. */
-export const OTHER_SLUGS = ['pipeline-bccr', 'turismo-cr'] as const;
+export const OTHER_SLUGS = ['nicoya-zmt', 'asada-gamalotal', 'pipeline-bccr', 'turismo-cr'] as const;
 
 /** Última fila de "Other projects": la suite de QA no tiene caso, lleva a QA Lab. */
 export const QA_ROW_TITLE: Record<Locale, string> = {

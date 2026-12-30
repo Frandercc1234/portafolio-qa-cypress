@@ -66,7 +66,7 @@ Las pruebas E2E corren en los dos viewports; las de API corren una sola vez porq
 |---|---|---|---|---|
 | CP-01 | Inicio en inglés | 1. Visitar `/en`. 2. Revisar el `h1` y los botones de CV. | El `h1` es "Frander Centeno"; el CV de la cabecera (en móvil, del menú) y el del final apuntan a `/cv/CV_Frander_Centeno_EN.pdf`. | E2E |
 | CP-02 | Inicio en español | Igual que CP-01 en `/es`. | Igual, con `/cv/CV_Frander_Centeno_ES.pdf`. | E2E |
-| CP-03 | Tarjetas destacadas | En `/en` y `/es`, hacer clic en cada una de las 6 tarjetas. | Cada una navega a su caso y muestra su `h1`. | E2E |
+| CP-03 | Tarjetas destacadas | En `/en` y `/es`, hacer clic en cada una de las 4 tarjetas. | Cada una navega a su caso y muestra su `h1`. | E2E |
 | CP-04 | Casos en inglés | 1. Visitar `/en/projects/<slug>` (×8). | Un solo `h1` con el título del caso y las 6 secciones (`h2`). | E2E |
 | CP-05 | Casos en español | 1. Visitar `/es/projects/<slug>` (×8). | Igual que CP-04. | E2E |
 | CP-06 | Selector de idioma conserva la ruta | 1. Visitar `/en/projects/purareserva`. 2. Cambiar idioma a español. | La URL es `/es/projects/purareserva` y el contenido está en español. | Regresión |
@@ -84,8 +84,8 @@ Las pruebas E2E corren en los dos viewports; las de API corren una sola vez porq
 | CP-18 | Botones del hero | En `/en` y `/es`, revisar los enlaces del hero. | Exactamente tres: WhatsApp, LinkedIn y GitHub, con su destino y en pestaña nueva. | E2E |
 | CP-19 | Orden de las secciones | Leer las secciones del inicio. | About, Selected work, Other projects, Stack, Experience, Contact. | E2E |
 | CP-20 | Scroll-spy (escritorio) | Llevar cada sección al centro de la pantalla. | Solo su enlace del menú queda marcado (`aria-current`). | E2E |
-| CP-21 | Destacados | Leer los destacados. | 6 en el orden del sitio; `comprobante-cr` y `purareserva-mobile` primero y, en escritorio, más anchos. | E2E |
-| CP-22 | Other projects | Leer la lista. | `pipeline-bccr`, `turismo-cr` y la suite de QA, cuyo enlace va a `/qa`. | E2E |
+| CP-21 | Destacados | Leer los destacados. | 4 en el orden del sitio; `comprobante-cr` y `purareserva-mobile` primero y, en escritorio, más anchos. | E2E |
+| CP-22 | Other projects | Leer la lista. | `nicoya-zmt`, `asada-gamalotal`, `pipeline-bccr`, `turismo-cr` y la suite de QA, cuyo enlace va a `/qa`. | E2E |
 | CP-23 | Casos de Other projects | En `/en` y `/es`, hacer clic en el enlace al caso de cada uno. | Navega a su caso. | E2E |
 | CP-24 | Stack | Leer la sección. | 5 grupos y cada tecnología con icono. | E2E |
 | CP-25 | Intro | Primera visita y recarga. | La intro corre una vez, termina sola y no se repite en la sesión. | E2E |

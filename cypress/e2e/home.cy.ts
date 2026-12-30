@@ -104,8 +104,8 @@ describe('Inicio', () => {
   });
 
   const cards = [
-    ['CP-03', 'las 6 tarjetas destacadas', '#projects', FEATURED_SLUGS],
-    ['CP-23', 'los 2 casos de "Other projects"', '#other', OTHER_SLUGS],
+    ['CP-03', 'las 4 tarjetas destacadas', '#projects', FEATURED_SLUGS],
+    ['CP-23', 'los 4 casos de "Other projects"', '#other', OTHER_SLUGS],
   ] as const;
 
   cards.forEach(([id, name, section, slugs]) => {

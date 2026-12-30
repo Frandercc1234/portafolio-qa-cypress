@@ -43,7 +43,7 @@ npm run lint && npm run typecheck
 |---|---|---|---|
 | CP-01 | Inicio `/en`: nombre y CV en cabecera y al final | E2E | Pasa |
 | CP-02 | Inicio `/es`: nombre y CV en cabecera y al final | E2E | Pasa |
-| CP-03 | 6 tarjetas destacadas navegan a su caso | E2E | Pasa |
+| CP-03 | 4 tarjetas destacadas navegan a su caso | E2E | Pasa |
 | CP-04 | Casos en inglés: `h1` y sus secciones | E2E | Pasa |
 | CP-05 | Casos en español: `h1` y sus secciones | E2E | Pasa |
 | CP-06 | Selector de idioma conserva la ruta | Regresión | Pasa |
@@ -63,7 +63,7 @@ npm run lint && npm run typecheck
 | CP-20 | Scroll-spy del menú (solo escritorio) | E2E | Pasa |
 | CP-21 | Destacados en orden, `comprobante-cr` y `purareserva-mobile` primero y en grande | E2E | Pasa |
 | CP-22 | "Other projects" lista los que corresponden | E2E | Pasa |
-| CP-23 | Los 2 casos de "Other projects" navegan a su caso | E2E | Pasa |
+| CP-23 | Los 4 casos de "Other projects" navegan a su caso | E2E | Pasa |
 | CP-24 | Stack: 5 grupos con icono por tecnología | E2E | Pasa |
 | CP-25 | Intro "FC": una vez por sesión | E2E | Pasa |
 | CP-26 | "Next project" recorre los 8 casos | E2E | Pasa |
