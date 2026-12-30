@@ -56,7 +56,7 @@ describe('Inicio', () => {
       });
     });
 
-    it(`CP-21 /${locale}: los destacados salen en orden y comprobante-cr va primero y en grande`, () => {
+    it(`CP-21 /${locale}: los destacados salen en orden y comprobante-cr y purareserva-mobile van primero y en grande`, () => {
       cy.visit(`/${locale}`);
       cy.get('#projects h3 a').then(($links) => {
         expect($links.toArray().map((a) => a.getAttribute('href'))).to.deep.eq(
@@ -68,8 +68,9 @@ describe('Inicio', () => {
       });
       if (isDesktop) {
         cy.get('#projects li').then(($cards) => {
-          const [first, second] = $cards.toArray().map((li) => li.getBoundingClientRect().width);
-          expect(first).to.be.greaterThan(second * 1.5);
+          const [first, second, third] = $cards.toArray().map((li) => li.getBoundingClientRect().width);
+          expect(first).to.be.greaterThan(third * 1.5);
+          expect(second).to.be.greaterThan(third * 1.5);
         });
       }
     });
@@ -103,8 +104,8 @@ describe('Inicio', () => {
   });
 
   const cards = [
-    ['CP-03', 'las 5 tarjetas destacadas', '#projects', FEATURED_SLUGS],
-    ['CP-23', 'los 2 casos de "Other projects"', '#other', OTHER_SLUGS],
+    ['CP-03', 'las 4 tarjetas destacadas', '#projects', FEATURED_SLUGS],
+    ['CP-23', 'los 4 casos de "Other projects"', '#other', OTHER_SLUGS],
   ] as const;
 
   cards.forEach(([id, name, section, slugs]) => {

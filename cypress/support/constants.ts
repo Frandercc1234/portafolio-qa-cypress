@@ -1,17 +1,16 @@
 export const LOCALES = ['en', 'es'] as const;
 export type Locale = (typeof LOCALES)[number];
 
-/** Casos destacados, en el orden en que los muestra el inicio. El primero va en grande. */
+/** Casos destacados, en el orden en que los muestra el inicio. Los dos primeros van en grande. */
 export const FEATURED_SLUGS = [
   'comprobante-cr',
+  'purareserva-mobile',
   'purareserva',
   'payments-service',
-  'nicoya-zmt',
-  'asada-gamalotal',
 ] as const;
 
 /** Casos de "Other projects" / "Otros proyectos", en el orden del inicio. */
-export const OTHER_SLUGS = ['pipeline-bccr', 'turismo-cr'] as const;
+export const OTHER_SLUGS = ['nicoya-zmt', 'asada-gamalotal', 'pipeline-bccr', 'turismo-cr'] as const;
 
 /** Última fila de "Other projects": la suite de QA no tiene caso, lleva a QA Lab. */
 export const QA_ROW_TITLE: Record<Locale, string> = {
@@ -27,6 +26,7 @@ export type Slug = (typeof SLUGS)[number];
 export const CASE_TITLES: Record<Locale, Record<Slug, string>> = {
   en: {
     'comprobante-cr': 'comprobante-cr: Costa Rica e-invoice validator',
+    'purareserva-mobile': 'PuraReserva Mobile',
     purareserva: 'PuraReserva',
     'payments-service': 'Payments service: idempotency, outbox and Kubernetes',
     'nicoya-zmt': 'Maritime Zone system, Nicoya',
@@ -36,6 +36,7 @@ export const CASE_TITLES: Record<Locale, Record<Slug, string>> = {
   },
   es: {
     'comprobante-cr': 'comprobante-cr: validador de comprobantes electrónicos',
+    'purareserva-mobile': 'PuraReserva Mobile',
     purareserva: 'PuraReserva',
     'payments-service': 'Servicio de pagos: idempotencia, outbox y Kubernetes',
     'nicoya-zmt': 'Sistema de la Zona Marítimo Terrestre, Nicoya',
